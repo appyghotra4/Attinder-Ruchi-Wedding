@@ -122,5 +122,68 @@ document.getElementById("open")
 
 player.addEventListener("ended",playShabad);
 </script>
+<style>
+main {
+  overflow-y: hidden !important;
+  touch-action: pan-x pinch-zoom;
+}
+
+main > .page {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+
+main > .page:has(>.art) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main > .page:has(>.art) > .art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+main > .page:has(>.welcome-countdown) > .art {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+}
+
+.welcome-countdown {
+  flex-shrink: 0;
+}
+</style>
+
+<script>
+let swipeX = 0;
+let swipeY = 0;
+
+scroller.addEventListener("touchstart", e => {
+  swipeX = e.touches[0].clientX;
+  swipeY = e.touches[0].clientY;
+}, {passive:true});
+
+scroller.addEventListener("touchend", e => {
+  if (!opened || opening || animating) return;
+
+  const dx = swipeX - e.changedTouches[0].clientX;
+  const dy = swipeY - e.changedTouches[0].clientY;
+
+  if (Math.abs(dy) < 40 ||
+      Math.abs(dy) < Math.abs(dx)) return;
+
+  const next = current + (dy > 0 ? 1 : -1);
+
+  scrollToPage(
+    Math.max(1, Math.min(pages.length - 1, next)),
+    600
+  );
+}, {passive:true});
+</script>
+
 </body>
 </html>
