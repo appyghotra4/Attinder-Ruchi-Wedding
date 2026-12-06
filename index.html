@@ -287,5 +287,69 @@ document.querySelector('.welcome-countdown-heading')
 .textContent = 'Countdown to the Big Day';
 </script>
 
+<style>
+main > .page:has(>.welcome-countdown) {
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  justify-content: flex-start;
+}
+
+main > .page:has(>.welcome-countdown) > .art {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+</style>
+
+<script>
+const originalPageScroll = scrollToPage;
+
+scrollToPage = function(i, duration = 600) {
+  if (!opened || opening || animating) return;
+
+  const top = pages[1].offsetTop;
+  const bottom = Math.max(
+    top, pages[2].offsetTop - scroller.clientHeight
+  );
+  const y = scroller.scrollTop;
+  let target;
+
+  if (current === 1 && i === 2 && y < bottom - 4) {
+    target = Math.min(bottom, y + scroller.clientHeight * 0.8);
+  } else if (current === 2 && i === 1 && bottom > top + 4) {
+    target = bottom;
+  } else {
+    return originalPageScroll(i, duration);
+  }
+
+  cancelAnimationFrame(autoFrame);
+
+  if (reduced) {
+    scroller.scrollTop = target;
+    updatePosition();
+    return;
+  }
+
+  animating = true;
+  const start = performance.now();
+
+  function move(now) {
+    const t = Math.min(1, (now - start) / duration);
+    scroller.scrollTop = y + (target - y) * t * t * (3 - 2*t);
+
+    if (t < 1) {
+      autoFrame = requestAnimationFrame(move);
+    } else {
+      animating = false;
+      updatePosition();
+    }
+  }
+
+  autoFrame = requestAnimationFrame(move);
+};
+</script>
+
 </body>
 </html>
