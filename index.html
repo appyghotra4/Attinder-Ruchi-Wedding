@@ -185,5 +185,104 @@ scroller.addEventListener("touchend", e => {
 }, {passive:true});
 </script>
 
+<style>
+.welcome-countdown {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 20px 16px 28px;
+  background: linear-gradient(#49151b,#260e12);
+  color: #edcf90;
+  border: 0;
+  border-top: 1px solid #e6bd7d;
+  font-family: Georgia, serif;
+}
+
+.welcome-countdown::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160' preserveAspectRatio='none'%3E%3Cpath d='M18 2 H582 Q582 17 598 17 V143 Q582 143 582 158 H18 Q18 143 2 143 V17 Q18 17 18 2Z' fill='none' stroke='%23e6c48a' stroke-width='1.6'/%3E%3Cpath d='M25 9 H575 Q575 24 591 24 V136 Q575 136 575 151 H25 Q25 136 9 136 V24 Q25 24 25 9Z' fill='none' stroke='%2385643d' stroke-width='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+.welcome-countdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(16px,4.2vw,29px);
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+
+.welcome-countdown-heading::before,
+.welcome-countdown-heading::after {
+  content: "❧";
+  color: #cda66b;
+  font-size: 23px;
+}
+
+.welcome-countdown-grid {
+  gap: 0;
+}
+
+.welcome-countdown-grid > div {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 3px 0;
+}
+
+.welcome-countdown-grid > div:not(:last-child) {
+  border-right: 1px solid #89603d;
+}
+
+.welcome-countdown-grid > div:not(:last-child)::after {
+  content: "◆";
+  position: absolute;
+  right: -4px;
+  top: 40%;
+  color: #dcb679;
+  font-size: 9px;
+}
+
+.welcome-countdown-grid strong {
+  font-size: clamp(24px,6.3vw,46px);
+  color: #f0d296;
+  font-weight: normal;
+}
+
+.welcome-countdown-grid span {
+  font-size: clamp(9px,2.4vw,16px);
+  color: #edcf90;
+  margin-top: 5px;
+}
+
+.welcome-countdown-date {
+  display: none;
+}
+
+.welcome-countdown::after {
+  content: "──────── ◆ ────────";
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  width: 100%;
+  color: #cda66b;
+  font-size: 10px;
+  pointer-events: none;
+}
+</style>
+
+<script>
+document.querySelector('.welcome-countdown-heading')
+.textContent = 'Countdown to the Big Day';
+</script>
+
 </body>
 </html>
